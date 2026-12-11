@@ -598,10 +598,46 @@
     });
   }
   
+  
+  /* -----------------------------------------
+     0. Full-Screen Page Loader
+     Shows for at least 2 seconds, until the page has loaded.
+     Hides itself after 6 seconds if something loads slowly.
+     ----------------------------------------- */
+  function initPageLoader() {
+    const loader = document.getElementById('page-loader');
+    if (!loader) return;
+  
+    const startTime = Date.now();
+    const MIN_TIME = 2000;
+    const MAX_TIME = 6000;
+    let done = false;
+  
+    document.body.classList.add('is-loading');
+  
+    function hideLoader() {
+      if (done) return;
+      done = true;
+      const wait = Math.max(0, MIN_TIME - (Date.now() - startTime));
+      setTimeout(() => {
+        loader.classList.add('is-hidden');
+        document.body.classList.remove('is-loading');
+      }, wait);
+    }
+  
+    if (document.readyState === 'complete') {
+      hideLoader();
+    } else {
+      window.addEventListener('load', hideLoader);
+    }
+    setTimeout(hideLoader, MAX_TIME);
+  }
+  
   /* =========================================
      START: one setup block, runs once per page
      ========================================= */
   document.addEventListener('DOMContentLoaded', () => {
+    initPageLoader();
     initHeaderScroll();
     initMobileMenu();
     initHeroSlider();
