@@ -1,0 +1,565 @@
+/* =========================================
+   Siddharth Studio - Base Variables & Theme
+   ========================================= */
+   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+   :root {
+     --primary: #0f766e;          /* Deep Royal Emerald */
+     --primary-hover: #115e59;    /* Darker Emerald */
+     --primary-light: #f0fdfa;    /* Soft Mint Tint */
+     --primary-soft: rgba(15, 118, 110, 0.12);
+     --text-dark: #111111;
+     --text-gray: #6b7280;
+   }
+   
+   * {
+     box-sizing: border-box;
+   }
+   
+   html {
+     scroll-behavior: smooth;
+     font-family: 'Plus Jakarta Sans', sans-serif;
+     color: var(--text-dark);
+   }
+   
+   body {
+     margin: 0;
+     background-color: #ffffff;
+     overflow-x: hidden;
+   }
+   
+   /* Reusable Gradients (Replaces Yellow Gradients) */
+   .bg-primary-gradient {
+     background: linear-gradient(180deg, rgba(15, 118, 110, 0.13) 0%, rgba(240, 253, 250, 0.45) 55%, #ffffff 100%);
+   }
+   
+   .bg-white-gradient {
+     background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 90%);
+   }
+   
+   .flip-y {
+     transform: scaleY(-1);
+   }
+   
+   .flip-x {
+     transform: scaleX(-1);
+   }
+   
+   /* Typography System */
+   .h2-style {
+     font-weight: 800;
+     line-height: 1.12;
+     letter-spacing: -0.02em;
+     color: var(--text-dark);
+     font-size: 34px;
+   }
+   
+   @media (min-width: 768px) {
+     .h2-style {
+       font-size: 52px;
+     }
+   }
+   
+   @media (min-width: 1280px) {
+     .h2-style {
+       font-size: 76px;
+     }
+   }
+   
+   .text-gray {
+     color: var(--text-gray);
+   }
+   
+   /* Primary & Secondary Buttons */
+   .btn-primary {
+     background-color: var(--primary);
+     border-color: var(--primary);
+     color: #ffffff !important;
+     transition: all 0.25s ease;
+   }
+   
+   .btn-primary:hover {
+     background-color: var(--primary-hover);
+     border-color: var(--primary-hover);
+     transform: translateY(-2px);
+     box-shadow: 0 10px 24px -6px rgba(15, 118, 110, 0.4);
+   }
+   
+   .btn-secondary {
+     background-color: #ffffff;
+     border-color: #d1d5db;
+     color: var(--text-dark);
+     transition: all 0.25s ease;
+   }
+   
+   .btn-secondary:hover {
+     border-color: var(--primary);
+     color: var(--primary);
+     background-color: var(--primary-light);
+   }
+   
+   /* Header Scrolled Glass State */
+   #site-header.header-scrolled {
+     background-color: rgba(255, 255, 255, 0.92);
+     backdrop-filter: blur(12px);
+     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+   }
+   
+   /* Desktop Dropdown Hover & Active State */
+   @media (min-width: 1024px) {
+     .group:hover .dropdown-menu,
+     .dropdown-menu.open {
+       opacity: 1;
+       visibility: visible;
+       transform: translateY(0);
+     }
+   }
+   
+   .dropdown-menu {
+     transform: translateY(8px);
+     transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+   }
+   
+   /* Mobile Accordion Smooth Transition */
+   .accordion-btn svg {
+     transition: transform 0.25s ease;
+   }
+   
+   .accordion-btn.active svg {
+     transform: rotate(90deg);
+   }
+
+  
+   
+
+/* =========================================
+   Step 2: Hero Left-to-Right Staggered Wave
+   ========================================= */
+   @keyframes slideUpFadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(65px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  #pinterestSlider .col {
+    opacity: 0;
+    transform: translateY(65px);
+    animation: slideUpFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  
+  #pinterestSlider .swiper-slide-active .col {
+    animation-delay: 0s; /* Adjust delay for staggered effect */
+  }
+  
+  #pinterestSlider .swiper-slide-active .delay-1 {
+    animation-delay: 0.05s;
+  }
+  
+  #pinterestSlider .swiper-slide-active .delay-2 {
+    animation-delay: 0.18s;
+  }
+  
+  #pinterestSlider .swiper-slide-active .delay-3 {
+    animation-delay: 0.31s;
+  }
+  
+  #pinterestSlider .swiper-slide-active .delay-4 {
+    animation-delay: 0.44s;
+  }
+  
+  #pinterestSlider .swiper-slide-active .delay-5 {
+    animation-delay: 0.57s;
+  }
+  
+  /* Mobile: Keep all 5 columns visible inside screen width */
+  @media (max-width: 767px) {
+    .hero-masonry-grid {
+      min-width: 118% !important;
+      gap: 5px !important;
+    }
+  }
+
+
+
+  /* =========================================
+   Step 3: Services Tabs & Parallax Gallery
+   ========================================= */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .tab-btn {
+    position: relative;
+    color: #6b7280;
+    font-weight: 500;
+    transition: color 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+  }
+  
+  .tab-btn:hover {
+    color: var(--primary);
+  }
+  
+  .tab-btn.tab-active {
+    color: var(--primary);
+    font-weight: 700;
+    border-bottom-color: var(--primary) !important;
+  }
+
+
+
+  /* =========================================
+   Step 4: Upgraded Welcome Reels Carousel
+   ========================================= */
+.bg-arrow-gradient {
+    background: linear-gradient(270deg, #ffffff 10%, rgba(255, 255, 255, 0) 100%);
+  }
+  
+  .reel-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #111111;
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.14);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+  
+  .reel-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 38px -12px rgba(15, 118, 110, 0.25);
+  }
+  
+  .reel-card video {
+    transition: transform 0.6s ease;
+  }
+  
+  .reel-card:hover video {
+    transform: scale(1.03);
+  }
+  
+  .reel-bottom-overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.72) 100%);
+  }
+  
+  .reel-nav-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #e5e7eb;
+    color: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+  
+  .reel-nav-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    transform: scale(1.06);
+  }
+  
+  .reel-nav-btn.swiper-button-disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+
+
+  /* =========================================
+   Step 5: Experience Pills & Portfolio Grid
+   ========================================= */
+.btn-white {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-color: #e5e7eb;
+    color: #111111;
+    transition: all 0.25s ease;
+  }
+  
+  .btn-white:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  
+  .btn-white.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -4px rgba(15, 118, 110, 0.45);
+  }
+  
+  .portfolio-card img {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .portfolio-card:hover img {
+    transform: scale(1.04);
+  }
+
+
+ /* =========================================================
+   CLIENT LOVE - RAINBOW ARCH CAROUSEL (COMPLETE CSS ONLY)
+   ========================================================= */
+
+#testimonials {
+    overflow: hidden;
+  }
+  
+  .client-swiper {
+    width: 100%;
+    padding-top: 30px;
+    padding-bottom: 50px;
+    overflow: visible;
+  }
+  
+  .my-carousel__swiper {
+    overflow: visible !important;
+  }
+  
+  .my-carousel__swiper .swiper-wrapper {
+    align-items: center;
+  }
+  
+  /* Base / Outer Slides (Far Left & Far Right of Rainbow) */
+  .my-carousel__swiper .swiper-slide {
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.75s ease,
+                filter 0.75s ease;
+    transform-origin: center bottom;
+    transform: translateY(75px) rotate(0deg) scale(0.84);
+    opacity: 0.45;
+    z-index: 1;
+  }
+  
+  /* Immediate Left Neighbor (Tilted Left & Slightly Lower) */
+  .my-carousel__swiper .swiper-slide-prev {
+    transform: translateY(26px) rotate(-6deg) scale(0.92);
+    opacity: 0.82;
+    z-index: 5;
+  }
+  
+  /* Immediate Right Neighbor (Tilted Right & Slightly Lower) */
+  .my-carousel__swiper .swiper-slide-next {
+    transform: translateY(26px) rotate(6deg) scale(0.92);
+    opacity: 0.82;
+    z-index: 5;
+  }
+  
+  /* Outer Left & Right Slides (Steeper Rainbow Drop) */
+  .my-carousel__swiper .swiper-slide:has(+ .swiper-slide-prev) {
+    transform: translateY(78px) rotate(-12deg) scale(0.85);
+    opacity: 0.6;
+    z-index: 2;
+  }
+  
+  .my-carousel__swiper .swiper-slide-next + .swiper-slide {
+    transform: translateY(78px) rotate(12deg) scale(0.85);
+    opacity: 0.6;
+    z-index: 2;
+  }
+  
+  /* Center Active Card (Top of the Rainbow Arch & Highlighted) */
+  .my-carousel__swiper .swiper-slide-active {
+    transform: translateY(-16px) rotate(0deg) scale(1.04);
+    opacity: 1;
+    z-index: 20;
+  }
+  
+  /* Card Styling */
+  .testimonial-card {
+    background: #ffffff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 24px;
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.08);
+    transition: border-color 0.5s ease, box-shadow 0.5s ease, background-color 0.5s ease;
+    height: 100%;
+  }
+  
+  /* Active Center Card Highlight (Emerald Glow + Crisp Border) */
+  .my-carousel__swiper .swiper-slide-active .testimonial-card {
+    border-color: #0f766e;
+    box-shadow: 0 28px 60px -12px rgba(15, 118, 110, 0.28),
+                0 0 0 4px rgba(15, 118, 110, 0.12);
+  }
+  
+  /* Subtle Gentile Arch Adjustment on Small Mobile Screens */
+  @media (max-width: 639px) {
+    .my-carousel__swiper .swiper-slide-prev {
+      transform: translateY(18px) rotate(-4deg) scale(0.9);
+    }
+    .my-carousel__swiper .swiper-slide-next {
+      transform: translateY(18px) rotate(4deg) scale(0.9);
+    }
+    .my-carousel__swiper .swiper-slide-active {
+      transform: translateY(-10px) rotate(0deg) scale(1.02);
+    }
+  }
+
+
+  /* =========================================
+   Step 7: Lead Form Chips, FAQs & Footer
+   ========================================= */
+
+/* Location Selector Chips */
+.loc-chip {
+    transition: all 0.22s ease;
+    cursor: pointer;
+  }
+  
+  .loc-chip:hover {
+    border-color: var(--primary);
+  }
+  
+  .loc-chip.chip-selected {
+    border-color: var(--primary);
+    background-color: rgba(15, 118, 110, 0.16);
+  }
+  
+  .loc-chip.chip-selected .check {
+    display: flex;
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+  
+  /* FAQ Accordion Smooth Expand/Collapse */
+  .white-faq-heade {
+    border: 1px solid #eceff3;
+    box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  
+  .white-faq-heade:hover,
+  .white-faq-heade.active {
+    border-color: rgba(15, 118, 110, 0.35);
+    box-shadow: 0 14px 32px -12px rgba(15, 118, 110, 0.14);
+  }
+  
+  .white-faq-body {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-top: 0;
+    transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+  }
+  
+  .white-faq-heade.active .white-faq-body {
+    max-height: 260px;
+    opacity: 1;
+    margin-top: 14px;
+  }
+  
+  .white-faq-heade .white-minus {
+    display: none;
+  }
+  
+  .white-faq-heade .white-plus {
+    display: flex;
+  }
+  
+  .white-faq-heade.active .white-minus {
+    display: flex;
+    background-color: var(--primary);
+    color: #ffffff;
+    border-radius: 9999px;
+  }
+  
+  .white-faq-heade.active .white-plus {
+    display: none;
+  }
+  
+  /* Floating WhatsApp Pill Expansion on Hover */
+  .whatsapp-text {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    font-weight: 600;
+    font-size: 14px;
+    color: #111111;
+    transition: max-width 0.3s ease, opacity 0.25s ease, margin-left 0.3s ease;
+  }
+  
+  #whatsapp-box:hover {
+    width: auto;
+    padding-left: 16px;
+    padding-right: 20px;
+  }
+  
+  #whatsapp-box:hover .whatsapp-text {
+    max-width: 120px;
+    opacity: 1;
+    margin-left: 10px;
+  }
+
+
+
+
+  /* =========================================
+   Studio Location & Interactive Map Section
+   ========================================= */
+.studio-branch-tab {
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    color: #111111;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+  
+  .studio-branch-tab:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  
+  .studio-branch-tab.branch-active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 10px 24px -6px rgba(15, 118, 110, 0.38);
+  }
+  
+  .studio-map-frame {
+    width: 100%;
+    min-height: 420px;
+    height: 100%;
+    border-radius: 24px;
+    border: 1px solid #e5e7eb;
+    background-color: #f8fafc;
+    overflow: hidden;
+    box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.08);
+  }
+  
+  .studio-map-frame iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    border: 0;
+    display: block;
+    filter: grayscale(85%) contrast(1.03);
+    transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .studio-map-frame:hover iframe {
+    filter: grayscale(0%) contrast(1);
+  }
+  
+  @media (max-width: 1023px) {
+    .studio-map-frame,
+    .studio-map-frame iframe {
+      min-height: 320px;
+    }
+  }
