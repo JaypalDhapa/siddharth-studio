@@ -146,14 +146,20 @@
     }
   }
   
-  #pinterestSlider .col {
+  /* Inactive slides: columns are fully visible (final state), no animation */
+  #pinterestSlider .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-duplicate-active) .col {
+    opacity: 1;
+    transform: translateY(0);
+    animation: none;
+  }
+
+  /* Active slide: columns start hidden and animate in each time the slide becomes active */
+  #pinterestSlider .swiper-slide-active .col,
+  #pinterestSlider .swiper-slide-duplicate-active .col {
     opacity: 0;
     transform: translateY(65px);
     animation: slideUpFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  
-  #pinterestSlider .swiper-slide-active .col {
-    animation-delay: 0s; /* Adjust delay for staggered effect */
+    animation-delay: 0s;
   }
   
   #pinterestSlider .swiper-slide-active .delay-1 {

@@ -2,15 +2,10 @@
    Siddharth Studio - Main Interactive JS
    ========================================= */
 
-   document.addEventListener('DOMContentLoaded', () => {
-    initHeaderScroll();
-    initMobileMenu();
-  });
-  
-  /* -----------------------------------------
-     1. Sticky Header Hide/Show & Frosted Glass
-     ----------------------------------------- */
-  function initHeaderScroll() {
+/* -----------------------------------------
+   1. Sticky Header Hide/Show & Frosted Glass
+   ----------------------------------------- */
+   function initHeaderScroll() {
     const header = document.getElementById('site-header');
     if (!header) return;
   
@@ -19,7 +14,7 @@
     window.addEventListener('scroll', () => {
       const currentScrollY = window.scrollY;
   
-      // Add frosted white glass background once scrolled past 30px
+      // Frosted white background once scrolled past 30px
       if (currentScrollY > 30) {
         header.classList.add('header-scrolled');
       } else {
@@ -88,13 +83,13 @@
       }
     });
   
-    // Accordion toggling inside mobile drawer
+    // Accordion toggling inside the mobile drawer
     accordionBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const panel = btn.nextElementSibling;
         const isOpen = !panel.classList.contains('hidden');
   
-        // Close other open panels for clean UX
+        // Close other open panels
         accordionBtns.forEach(otherBtn => {
           if (otherBtn !== btn) {
             otherBtn.classList.remove('active');
@@ -107,21 +102,13 @@
       });
     });
   }
-
-
-
-  document.addEventListener('DOMContentLoaded', () => {
-  initHeaderScroll();
-  initMobileMenu();
-  initHeroSlider();
-});
-
-/* -----------------------------------------
-   3. Hero Staggered Masonry Fade Swiper
-   ----------------------------------------- */
-   function initHeroSlider() {
+  
+  /* -----------------------------------------
+     3. Hero Staggered Masonry Fade Swiper
+     ----------------------------------------- */
+  function initHeroSlider() {
     const heroEl = document.getElementById('pinterestSlider');
-    if (!heroEl || typeof Swiper === 'undefined') return;
+    if (!heroEl || heroEl.swiper || typeof Swiper === 'undefined') return;
   
     new Swiper('#pinterestSlider', {
       loop: true,
@@ -138,15 +125,6 @@
       }
     });
   }
-
-
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initHeaderScroll();
-    initMobileMenu();
-    initHeroSlider();
-    initServicesGallery();
-  });
   
   /* -----------------------------------------
      4. Services Tabs & Dual-Row Scroll Parallax
@@ -158,14 +136,14 @@
         "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-2.jpg",
         "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-3.jpg",
         "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-4.jpg",
-        "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-5.jpg",
+        "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-5.jpg"
       ],
       row2: [
         "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-6.jpg",
         "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-7.jpg",
         "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-8.jpg",
         "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-9.jpg",
-        "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-10.jpg",
+        "https://pub-9bc26d98015d4909b0437a2547beb049.r2.dev/siddharth-studio/newbornbaby/newbornbaby-10.jpg"
       ]
     },
     "spec-maternity": {
@@ -263,23 +241,32 @@
       }
     }, { passive: true });
   }
-
-
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initHeaderScroll();
-    initMobileMenu();
-    initHeroSlider();
-    initServicesGallery();
-    initWelcomeReels();
-  });
   
   /* -----------------------------------------
-     5. Upgraded Welcome Reels Carousel
+     5. Welcome Reels Carousel (sound & autoplay)
      ----------------------------------------- */
   function initWelcomeReels() {
     const reelsEl = document.getElementById('welcomevideos');
-    if (!reelsEl || typeof Swiper === 'undefined') return;
+    if (!reelsEl || reelsEl.swiper || typeof Swiper === 'undefined') return;
+  
+    const allVideos = reelsEl.querySelectorAll('video');
+    const muteBtns = reelsEl.querySelectorAll('.reel-mute-btn');
+  
+    // Every reel always starts muted
+    allVideos.forEach(video => {
+      video.muted = true;
+      video.defaultMuted = true;
+    });
+  
+    function setIcons(btn, muted) {
+      btn.querySelector('.icon-muted')?.classList.toggle('hidden', !muted);
+      btn.querySelector('.icon-unmuted')?.classList.toggle('hidden', muted);
+    }
+  
+    function muteAll() {
+      allVideos.forEach(video => { video.muted = true; });
+      muteBtns.forEach(btn => setIcons(btn, true));
+    }
   
     new Swiper('#welcomevideos', {
       slidesPerView: 1.35,
@@ -287,89 +274,59 @@
       spaceBetween: 14,
       loop: false,
       grabCursor: true,
+      touchStartPreventDefault: false,
       navigation: {
         nextEl: '.next-arrow',
         prevEl: '.prev-arrow'
       },
       breakpoints: {
-        640: {
-          slidesPerView: 2.2,
-          centeredSlides: false,
-          spaceBetween: 16
-        },
-        768: {
-          slidesPerView: 3,
-          centeredSlides: false,
-          spaceBetween: 18
-        },
-        1024: {
-          slidesPerView: 4,
-          centeredSlides: false,
-          spaceBetween: 20
-        },
-        1280: {
-          slidesPerView: 5,
-          centeredSlides: false,
-          spaceBetween: 20
-        }
+        640: { slidesPerView: 2.2, centeredSlides: false, spaceBetween: 16 },
+        768: { slidesPerView: 3, centeredSlides: false, spaceBetween: 18 },
+        1024: { slidesPerView: 4, centeredSlides: false, spaceBetween: 20 },
+        1280: { slidesPerView: 5, centeredSlides: false, spaceBetween: 20 }
+      },
+      on: {
+        // Sound never carries over when the user swipes to another reel
+        slideChange: muteAll
       }
     });
   
-    // Single-active-audio mute/unmute toggle
-    const muteBtns = reelsEl.querySelectorAll('.reel-mute-btn');
-    const allVideos = reelsEl.querySelectorAll('video');
-  
+    // Mute / unmute toggle: only one reel can have sound at a time
     muteBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
+        e.preventDefault();
         e.stopPropagation();
-        const card = btn.closest('.reel-card');
-        const video = card?.querySelector('video');
+  
+        const video = btn.closest('.reel-card')?.querySelector('video');
         if (!video) return;
   
-        const willUnmute = video.muted;
+        const shouldUnmute = video.muted;
+        muteAll();
   
-        // Mute all other videos first so sound never overlaps
-        allVideos.forEach(v => { v.muted = true; });
-        muteBtns.forEach(b => {
-          b.querySelector('.icon-muted')?.classList.remove('hidden');
-          b.querySelector('.icon-unmuted')?.classList.add('hidden');
-        });
-  
-        if (willUnmute) {
+        if (shouldUnmute) {
           video.muted = false;
-          btn.querySelector('.icon-muted')?.classList.add('hidden');
-          btn.querySelector('.icon-unmuted')?.classList.remove('hidden');
+          setIcons(btn, false);
         }
+        video.play().catch(() => {});
       });
     });
   
-    // Pause videos automatically when scrolled out of view for smooth performance
+    // Play only the reels that are visible on screen, pause the rest
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          allVideos.forEach(video => {
-            if (entry.isIntersecting) {
-              video.play().catch(() => {});
-            } else {
-              video.pause();
-            }
-          });
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
         });
-      }, { threshold: 0.15 });
+      }, { threshold: 0.6 });
   
-      observer.observe(reelsEl);
+      allVideos.forEach(video => observer.observe(video));
     }
   }
-
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initHeaderScroll();
-    initMobileMenu();
-    initHeroSlider();
-    initServicesGallery();
-    initWelcomeReels();
-    initExperienceStudio();
-  });
   
   /* -----------------------------------------
      6. Experience Our Studio Pill Switcher
@@ -404,229 +361,192 @@
       });
     });
   }
-
-
-
-  document.addEventListener('DOMContentLoaded', () => {
-    initHeaderScroll();
-    initMobileMenu();
-    initHeroSlider();
-    initServicesGallery();
-    initWelcomeReels();
-    initExperienceStudio();
-    initTestimonialsSlider();
-  });
   
   /* -----------------------------------------
      7. Client Love Testimonials Carousel
      ----------------------------------------- */
-     function initTestimonialsSlider() {
-        const sliderEl = document.querySelector('.my-carousel__swiper');
-        if (!sliderEl || typeof Swiper === 'undefined') return;
-      
-        const wrapper = sliderEl.querySelector('.swiper-wrapper');
-        const slides = wrapper?.querySelectorAll('.swiper-slide');
-      
-        // Duplicate slides for seamless looping
-        if (wrapper && slides && slides.length < 8) {
-          slides.forEach(slide => {
-            wrapper.appendChild(slide.cloneNode(true));
-          });
-        }
-      
-        const swiper = new Swiper('.my-carousel__swiper', {
-          loop: true,
-          centeredSlides: true,
-          slidesPerView: 1.25,
-          spaceBetween: 16,
-          speed: 900,
-          grabCursor: true,
-          autoplay: {
-            delay: 3000,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true
-          },
-          breakpoints: {
-            640: {
-              slidesPerView: 2.2,
-              spaceBetween: 20
-            },
-            1024: {
-              slidesPerView: 3.4,
-              spaceBetween: 24
-            },
-            1440: {
-              slidesPerView: 4.2,
-              spaceBetween: 28
-            }
-          },
-          on: {
-            slideChangeTransitionStart: function () {
-              // Add animation classes for rainbow effect
-              const activeSlide = sliderEl.querySelector('.swiper-slide-active');
-              const prevSlide = sliderEl.querySelector('.swiper-slide-prev');
-              const nextSlide = sliderEl.querySelector('.swiper-slide-next');
-              const farPrevSlide = sliderEl.querySelector('.swiper-slide-prev-prev');
-              const farNextSlide = sliderEl.querySelector('.swiper-slide-next-next');
-      
-              // Remove animation classes from all slides
-              slides.forEach(slide => {
-                slide.classList.remove(
-                  'animate-active',
-                  'animate-prev',
-                  'animate-next',
-                  'animate-far-prev',
-                  'animate-far-next'
-                );
-              });
-      
-              // Add animation classes
-              activeSlide?.classList.add('animate-active');
-              prevSlide?.classList.add('animate-prev');
-              nextSlide?.classList.add('animate-next');
-              farPrevSlide?.classList.add('animate-far-prev');
-              farNextSlide?.classList.add('animate-far-next');
-            }
-          }
-        });
-      }
-
-
-      document.addEventListener('DOMContentLoaded', () => {
-        initHeaderScroll();
-        initMobileMenu();
-        initHeroSlider();
-        initServicesGallery();
-        initWelcomeReels();
-        initExperienceStudio();
-        initTestimonialsSlider();
-        initSessionGuideSlider();
-        initContactForm();
-        initFaqAccordion();
+  function initTestimonialsSlider() {
+    const sliderEl = document.querySelector('.my-carousel__swiper');
+    if (!sliderEl || sliderEl.swiper || typeof Swiper === 'undefined') return;
+  
+    const wrapper = sliderEl.querySelector('.swiper-wrapper');
+    const slides = wrapper?.querySelectorAll('.swiper-slide');
+  
+    // Duplicate slides for seamless looping
+    if (wrapper && slides && slides.length < 8) {
+      slides.forEach(slide => {
+        wrapper.appendChild(slide.cloneNode(true));
       });
-      
-      /* -----------------------------------------
-         8. Session Guide Portrait Fade Slider
-         ----------------------------------------- */
-      function initSessionGuideSlider() {
-        const guideEl = document.getElementById('sessionimageslider');
-        if (!guideEl || typeof Swiper === 'undefined') return;
-      
-        new Swiper('#sessionimageslider', {
-          loop: true,
-          slidesPerView: 1,
-          speed: 1600,
-          allowTouchMove: false,
-          effect: 'fade',
-          fadeEffect: {
-            crossFade: true
-          },
-          autoplay: {
-            delay: 3800,
-            disableOnInteraction: false
-          }
-        });
-      }
-      
-      /* -----------------------------------------
-         9. Lead Form Location Chips & WhatsApp Submit
-         ----------------------------------------- */
-      function initContactForm() {
-        const form = document.getElementById('contactusForm');
-        const chips = document.querySelectorAll('#locations .loc-chip');
-        const feedback = document.getElementById('formFeedback');
-        const phoneInput = document.getElementById('cphone');
-      
-        // Allow digits only in contact number
-        phoneInput?.addEventListener('input', () => {
-          phoneInput.value = phoneInput.value.replace(/\D/g, '');
-        });
-      
-        // Single-select location chips
-        chips.forEach(chip => {
-          chip.addEventListener('click', () => {
-            chips.forEach(c => {
-              c.classList.remove('chip-selected');
-              c.querySelector('.check')?.classList.add('hidden');
-            });
-            chip.classList.add('chip-selected');
-            chip.querySelector('.check')?.classList.remove('hidden');
+    }
+  
+    new Swiper('.my-carousel__swiper', {
+      loop: true,
+      centeredSlides: true,
+      slidesPerView: 1.25,
+      spaceBetween: 16,
+      speed: 900,
+      grabCursor: true,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      breakpoints: {
+        640: { slidesPerView: 2.2, spaceBetween: 20 },
+        1024: { slidesPerView: 3.4, spaceBetween: 24 },
+        1440: { slidesPerView: 4.2, spaceBetween: 28 }
+      },
+      on: {
+        slideChangeTransitionStart: function () {
+          const activeSlide = sliderEl.querySelector('.swiper-slide-active');
+          const prevSlide = sliderEl.querySelector('.swiper-slide-prev');
+          const nextSlide = sliderEl.querySelector('.swiper-slide-next');
+          const farPrevSlide = sliderEl.querySelector('.swiper-slide-prev-prev');
+          const farNextSlide = sliderEl.querySelector('.swiper-slide-next-next');
+  
+          // Remove animation classes from all slides
+          slides.forEach(slide => {
+            slide.classList.remove(
+              'animate-active',
+              'animate-prev',
+              'animate-next',
+              'animate-far-prev',
+              'animate-far-next'
+            );
           });
-        });
-      
-        if (!form) return;
-      
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-      
-          const name = document.getElementById('cname')?.value.trim();
-          const phone = phoneInput?.value.trim();
-          const email = document.getElementById('cemail')?.value.trim();
-          const message = document.getElementById('cmessage')?.value.trim();
-          const selectedChip = document.querySelector('#locations .loc-chip.chip-selected');
-          const studioLocation = selectedChip ? selectedChip.dataset.name : 'Ahmedabad';
-      
-          if (!name) {
-            showFeedback('Please enter your full name.', true);
-            return;
-          }
-      
-          if (!phone || phone.length < 10) {
-            showFeedback('Please enter a valid 10-digit contact number.', true);
-            return;
-          }
-      
-          const whatsappText = [
-            `Hello Siddharth Studio! I'd like to request your Pricing & Session Guide.`,
-            `• Name: ${name}`,
-            `• Phone: ${phone}`,
-            email ? `• Email: ${email}` : null,
-            `• Preferred Studio: ${studioLocation}`,
-            message ? `• Shoot Details: ${message}` : null
-          ].filter(Boolean).join('\n');
-      
-          showFeedback('Opening WhatsApp with your session details...', false);
-      
-          // Replace 919876543210 with Siddharth Studio's official WhatsApp number
-          const waUrl = `https://api.whatsapp.com/send?phone=919876543210&text=${encodeURIComponent(whatsappText)}`;
-          window.open(waUrl, '_blank', 'noopener');
-          form.reset();
-        });
-      
-        function showFeedback(text, isError) {
-          if (!feedback) return;
-          feedback.textContent = text;
-          feedback.classList.remove('hidden', 'text-red-400', 'text-[#2dd4bf]');
-          feedback.classList.add(isError ? 'text-red-400' : 'text-[#2dd4bf]');
+  
+          // Add animation classes
+          activeSlide?.classList.add('animate-active');
+          prevSlide?.classList.add('animate-prev');
+          nextSlide?.classList.add('animate-next');
+          farPrevSlide?.classList.add('animate-far-prev');
+          farNextSlide?.classList.add('animate-far-next');
         }
       }
-      
-      /* -----------------------------------------
-         10. Two-Column FAQ Accordion
-         ----------------------------------------- */
-      function initFaqAccordion() {
-        const faqCards = document.querySelectorAll('.white-faq-heade');
-        if (!faqCards.length) return;
-      
-        faqCards.forEach(card => {
-          card.addEventListener('click', () => {
-            const isAlreadyOpen = card.classList.contains('active');
-      
-            // Close all cards for a clean accordion feel
-            faqCards.forEach(item => item.classList.remove('active'));
-      
-            if (!isAlreadyOpen) {
-              card.classList.add('active');
-            }
-          });
-        });
+    });
+  }
+  
+  /* -----------------------------------------
+     8. Session Guide Portrait Fade Slider
+     ----------------------------------------- */
+  function initSessionGuideSlider() {
+    const guideEl = document.getElementById('sessionimageslider');
+    if (!guideEl || guideEl.swiper || typeof Swiper === 'undefined') return;
+  
+    new Swiper('#sessionimageslider', {
+      loop: true,
+      slidesPerView: 1,
+      speed: 1600,
+      allowTouchMove: false,
+      effect: 'fade',
+      fadeEffect: {
+        crossFade: true
+      },
+      autoplay: {
+        delay: 3800,
+        disableOnInteraction: false
       }
-
-
-      /* -----------------------------------------
-   11. Interactive Studio Location & Map Switcher
-   ----------------------------------------- */
-const STUDIO_BRANCHES = {
+    });
+  }
+  
+  /* -----------------------------------------
+     9. Lead Form Location Chips & WhatsApp Submit
+     ----------------------------------------- */
+  function initContactForm() {
+    const form = document.getElementById('contactusForm');
+    const chips = document.querySelectorAll('#locations .loc-chip');
+    const feedback = document.getElementById('formFeedback');
+    const phoneInput = document.getElementById('cphone');
+  
+    // Allow digits only in contact number
+    phoneInput?.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, '');
+    });
+  
+    // Single-select location chips
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('chip-selected');
+          c.querySelector('.check')?.classList.add('hidden');
+        });
+        chip.classList.add('chip-selected');
+        chip.querySelector('.check')?.classList.remove('hidden');
+      });
+    });
+  
+    if (!form) return;
+  
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+  
+      const name = document.getElementById('cname')?.value.trim();
+      const phone = phoneInput?.value.trim();
+      const email = document.getElementById('cemail')?.value.trim();
+      const message = document.getElementById('cmessage')?.value.trim();
+      const selectedChip = document.querySelector('#locations .loc-chip.chip-selected');
+      const studioLocation = selectedChip ? selectedChip.dataset.name : 'Ahmedabad';
+  
+      if (!name) {
+        showFeedback('Please enter your full name.', true);
+        return;
+      }
+  
+      if (!phone || phone.length < 10) {
+        showFeedback('Please enter a valid 10-digit contact number.', true);
+        return;
+      }
+  
+      const whatsappText = [
+        `Hello Siddharth Studio! I'd like to request your Pricing & Session Guide.`,
+        `• Name: ${name}`,
+        `• Phone: ${phone}`,
+        email ? `• Email: ${email}` : null,
+        `• Preferred Studio: ${studioLocation}`,
+        message ? `• Shoot Details: ${message}` : null
+      ].filter(Boolean).join('\n');
+  
+      showFeedback('Opening WhatsApp with your session details...', false);
+  
+      // Replace 919879221576 with the studio's official WhatsApp number
+      const waUrl = `https://api.whatsapp.com/send?phone=919879221576&text=${encodeURIComponent(whatsappText)}`;
+      window.open(waUrl, '_blank', 'noopener');
+      form.reset();
+    });
+  
+    function showFeedback(text, isError) {
+      if (!feedback) return;
+      feedback.textContent = text;
+      feedback.classList.remove('hidden', 'text-red-400', 'text-[#2dd4bf]');
+      feedback.classList.add(isError ? 'text-red-400' : 'text-[#2dd4bf]');
+    }
+  }
+  
+  /* -----------------------------------------
+     10. Two-Column FAQ Accordion
+     ----------------------------------------- */
+  function initFaqAccordion() {
+    const faqCards = document.querySelectorAll('.white-faq-heade');
+    if (!faqCards.length) return;
+  
+    faqCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const isAlreadyOpen = card.classList.contains('active');
+  
+        // Close all cards for a clean accordion feel
+        faqCards.forEach(item => item.classList.remove('active'));
+  
+        if (!isAlreadyOpen) {
+          card.classList.add('active');
+        }
+      });
+    });
+  }
+  
+  /* -----------------------------------------
+     11. Studio Location & Map Switcher (optional)
+     ----------------------------------------- */
+  const STUDIO_BRANCHES = {
     'sg-highway': {
       address: '304, Titanium City Center, Near Sachin Tower, Prahlad Nagar, SG Highway, Ahmedabad, Gujarat 380015',
       hours: 'Monday – Saturday, 10:00 AM – 8:00 PM<br><span class="text-gray-600 text-sm lg:text-base font-normal">Sunday open for scheduled shoots</span>',
@@ -664,8 +584,7 @@ const STUDIO_BRANCHES = {
   
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
-        const key = tab.dataset.branch;
-        const data = STUDIO_BRANCHES[key];
+        const data = STUDIO_BRANCHES[tab.dataset.branch];
         if (!data) return;
   
         tabs.forEach(t => t.classList.remove('branch-active'));
@@ -678,3 +597,20 @@ const STUDIO_BRANCHES = {
       });
     });
   }
+  
+  /* =========================================
+     START: one setup block, runs once per page
+     ========================================= */
+  document.addEventListener('DOMContentLoaded', () => {
+    initHeaderScroll();
+    initMobileMenu();
+    initHeroSlider();
+    initServicesGallery();
+    initWelcomeReels();
+    initExperienceStudio();
+    initTestimonialsSlider();
+    initSessionGuideSlider();
+    initContactForm();
+    initFaqAccordion();
+    initLocationMap();
+  });
